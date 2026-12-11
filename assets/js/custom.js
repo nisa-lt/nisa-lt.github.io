@@ -112,3 +112,130 @@ clearFeedback.addEventListener("click", function () {
 });
 
 updateFeedbackButton();
+
+/* Laboratory Work 12 - Interactive Skill Progress */
+const skillStatuses = ["Planned", "In Progress", "Completed"];
+const skills = [
+  { name: "Artificial Intelligence", status: "Planned", xp: 80 },
+  { name: "Embedded Systems", status: "Planned", xp: 60 },
+  { name: "JavaScript", status: "In Progress", xp: 50 },
+  { name: "Python", status: "In Progress", xp: 50 },
+  { name: "HTML & CSS", status: "Completed", xp: 60 },
+  { name: "MATLAB", status: "Completed", xp: 60 }
+];
+const skillStorageKey = "cvSkillStatuses";
+const skillColumns = document.querySelectorAll("#skill-progress .skill-column");
+
+// Restore saved statuses, or keep the initial values from Lab 10.
+function loadSkillStatuses() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(skillStorageKey));
+    if (!Array.isArray(saved) || saved.length !== skills.length) return;
+    if (!saved.every(status => skillStatuses.includes(status))) return;
+    skills.forEach((skill, index) => {
+      skill.status = saved[index];
+    });
+  } catch (error) {
+    // Keep the initial values if storage is unavailable or invalid.
+  }
+}
+
+// Save only the skill statuses, not the contact form data.
+function saveSkillStatuses() {
+  try {
+    localStorage.setItem(skillStorageKey, JSON.stringify(skills.map(skill => skill.status)));
+  } catch (error) {
+    // The board still works if browser storage is unavailable.
+  }
+}
+
+// Create a card for every skill and place it in the correct column.
+function renderSkillCards() {
+  skillColumns.forEach(column => {
+    column.querySelectorAll(".skill-card").forEach(card => card.remove());
+  });
+
+  skills.forEach((skill, index) => {
+    const column = document.querySelector('#skill-progress .skill-column[data-status="' + skill.status + '"]');
+    const card = document.createElement("div");
+    card.className = "skill-card";
+
+    const name = document.createElement("h5");
+    name.textContent = skill.name;
+    const xp = document.createElement("p");
+    xp.className = "skill-xp";
+    xp.textContent = skill.xp + " XP";
+
+    const select = document.createElement("select");
+    select.id = "skill-status-" + index;
+    select.setAttribute("aria-label", "Status of " + skill.name);
+    skillStatuses.forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      select.appendChild(option);
+    });
+    select.value = skill.status;
+    select.addEventListener("change", function () {
+      changeSkillStatus(index, select.value);
+    });
+
+    card.append(name, xp, select);
+    column.appendChild(card);
+  });
+}
+
+// Calculate XP, level, rank, progress within the level and skill statistics.
+function updateSkillProgress() {
+  const completed = skills.filter(skill => skill.status === "Completed");
+  const totalXP = completed.reduce((sum, skill) => sum + skill.xp, 0);
+  let level = 1;
+  let rank = "Beginner";
+  let minXP = 0;
+  let nextXP = 50;
+
+  if (totalXP >= 300) {
+    level = 4;
+    rank = "Professional";
+  } else if (totalXP >= 150) {
+    level = 3;
+    rank = "Specialist";
+    minXP = 150;
+    nextXP = 300;
+  } else if (totalXP >= 50) {
+    level = 2;
+    rank = "Trainee";
+    minXP = 50;
+    nextXP = 150;
+  }
+
+  const percent = level === 4 ? 100 : (totalXP - minXP) / (nextXP - minXP) * 100;
+  document.getElementById("total-xp").textContent = totalXP + " XP";
+  document.getElementById("current-level").textContent = "Level " + level;
+  document.getElementById("current-rank").textContent = rank;
+  document.getElementById("xp-progress-title").textContent = level === 4 ? "Maximum Level" : "Progress to Level " + (level + 1);
+  document.getElementById("xp-progress-text").textContent = level === 4 ? "Maximum level reached (100%)" :
+    (totalXP - minXP) + " / " + (nextXP - minXP) + " XP (" + Math.round(percent) + "%)";
+
+  const fill = document.getElementById("xp-fill");
+  fill.style.width = percent + "%";
+  fill.parentElement.setAttribute("aria-valuenow", percent.toFixed(2));
+  fill.parentElement.setAttribute("aria-label", "Progress through Level " + level);
+
+  document.getElementById("total-skills").textContent = skills.length;
+  document.getElementById("completed-skills").textContent = completed.length;
+  document.getElementById("completion-rate").textContent = Math.round(completed.length / skills.length * 100) + "%";
+}
+
+// Update the board and save whenever a user changes a status.
+function changeSkillStatus(index, status) {
+  skills[index].status = status;
+  renderSkillCards();
+  updateSkillProgress();
+  saveSkillStatuses();
+  document.getElementById("skill-status-" + index).focus({ preventScroll: true });
+}
+
+loadSkillStatuses();
+renderSkillCards();
+updateSkillProgress();
