@@ -486,3 +486,53 @@ main button:disabled, .contact .php-email-form button[type=submit]:disabled {
     animation: none;
   }
 }
+
+/* Laboratory Work 11 - Contact form */
+#feedback-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+#contact #feedback-form {
+  height: auto;
+}
+#contact #feedback-form .form-control {
+  padding: 10px 15px;
+  font-size: 15px;
+}
+#contact #feedback-form .form-control::placeholder {
+  color: #74677f;
+}
+#contact #feedback-form .form-control.invalid {
+  border-color: #b42332;
+}
+#feedback-form .field-error {
+  display: block;
+  color: #b42332;
+  font-size: 13px;
+  margin-top: 4px;
+}
+#feedback-form .field-error:empty {
+  display: none;
+}
+#clear-feedback {
+  background: #eee6f8;
+  color: #4b2d70;
+  margin-left: 8px;
+}
+#feedback-result {
+  margin-top: 24px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dfd1ec;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#feedback-result p {
+  margin-bottom: 6px;
+}
+#feedback-average {
+  margin-top: 16px;
+  font-weight: bold;
+  color: #4b2d70;
+}
