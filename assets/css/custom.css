@@ -536,3 +536,20 @@ main button:disabled, .contact .php-email-form button[type=submit]:disabled {
   font-weight: bold;
   color: #4b2d70;
 }
+
+/* Laboratory Work 12 - Skill status selection */
+.skill-card select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px 8px;
+  border: 1px solid #c9b8d9;
+  border-radius: 6px;
+  background: #fffaf1;
+  color: #4b2d70;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.skill-card select:focus-visible {
+  outline: 2px solid #674491;
+  outline-offset: 2px;
+}
