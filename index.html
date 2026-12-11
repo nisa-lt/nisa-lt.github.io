@@ -9,7 +9,7 @@
     <meta content="" name="keywords" />
 
     <!-- Favicons -->
-    <link href="assets/img/icon.png" rel="icon" />
+    <link href="assets/img/icon.png?v=2" rel="icon" type="image/png" />
     <link href="assets/img/icon.png" rel="apple-touch-icon" />
 
     <!-- Fonts -->
@@ -38,6 +38,7 @@
 
     <!-- Main CSS File -->
     <link href="assets/css/main.css" rel="stylesheet" />
+    <link href="assets/css/custom.css" rel="stylesheet" />
 
     <!-- =======================================================
   * Template Name: MyResume
@@ -95,10 +96,7 @@
     <main class="main">
       <!-- Hero Section -->
       <section id="hero" class="hero section light-background">
-        <img
-          src="assets/img/wallpaper.jpg"
-          alt="Illustration of microchips and electronic circuits"
-        />
+        <img src="assets/img/wallpaper.jpg" alt="Illustration of microchips and electronic circuits" />
 
         <div class="container" data-aos="zoom-out">
           <div class="row justify-content-center">
@@ -129,11 +127,7 @@
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <div class="row gy-4 justify-content-center">
             <div class="col-lg-4">
-              <img
-                src="assets/img/profiephoto.jpeg"
-                class="img-fluid"
-                alt="Profile portrait"
-              />
+              <img src="assets/img/profiephoto.jpeg" class="img-fluid" alt="Profile portrait" />
             </div>
             <div class="col-lg-8 content">
               <h2>Engineering Student &amp; Creative Developer.</h2>
@@ -210,8 +204,8 @@
         <div class="container section-title" data-aos="fade-up">
           <h2>Skills</h2>
           <p>
-            A combination of technical and creative skills developed through
-            academic studies and personal projects.
+            A combination of technical and creative skills developed
+            through academic studies and personal projects.
           </p>
         </div>
         <!-- End Section Title -->
@@ -327,10 +321,7 @@
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
           <h2>Resume</h2>
-          <p>
-            Academic CV project with illustrative education and experience
-            entries.
-          </p>
+          <p>Academic CV project with illustrative education and experience entries.</p>
         </div>
         <!-- End Section Title -->
 
@@ -455,16 +446,7 @@
                   class="img-fluid"
                   alt="Exponential 3D surface graph"
                 />
-                <div
-                  class="portfolio-info"
-                  style="
-                    position: relative;
-                    opacity: 1;
-                    bottom: auto;
-                    left: auto;
-                    right: auto;
-                  "
-                >
+                <div class="portfolio-info" style="position: relative; opacity: 1; bottom: auto; left: auto; right: auto;">
                   <h4>Exponential Surface</h4>
                   <p>
                     3D visualization of an exponential surface using MATLAB.
@@ -489,16 +471,7 @@
                   class="img-fluid"
                   alt="Comparison of three surface shading methods"
                 />
-                <div
-                  class="portfolio-info"
-                  style="
-                    position: relative;
-                    opacity: 1;
-                    bottom: auto;
-                    left: auto;
-                    right: auto;
-                  "
-                >
+                <div class="portfolio-info" style="position: relative; opacity: 1; bottom: auto; left: auto; right: auto;">
                   <h4>Surface Shading Comparison</h4>
                   <p>
                     Comparison of faceted, flat and interpolated shading
@@ -524,16 +497,7 @@
                   class="img-fluid"
                   alt="Voltage signals, thresholds and extrema graphs"
                 />
-                <div
-                  class="portfolio-info"
-                  style="
-                    position: relative;
-                    opacity: 1;
-                    bottom: auto;
-                    left: auto;
-                    right: auto;
-                  "
-                >
+                <div class="portfolio-info" style="position: relative; opacity: 1; bottom: auto; left: auto; right: auto;">
                   <h4>Signal Analysis</h4>
                   <p>
                     Analysis of voltage signals, threshold values and extrema
@@ -566,37 +530,37 @@
         <!-- End Section Title -->
         <div class="container">
           <div class="table-responsive">
-            <table class="table table-bordered">
-              <thead>
-                <tr>
-                  <th scope="col">Service</th>
-                  <th scope="col">Description</th>
-                  <th scope="col">Price</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Web Development</td>
-                  <td>Personal and responsive websites</td>
-                  <td>EUR 100</td>
-                </tr>
-                <tr>
-                  <td>Digital Design</td>
-                  <td>Digital illustrations and animations</td>
-                  <td>EUR 60</td>
-                </tr>
-                <tr>
-                  <td>Task Automation</td>
-                  <td>Automated solutions using Python</td>
-                  <td>EUR 80</td>
-                </tr>
-              </tbody>
-            </table>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Description</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Web Development</td>
+                <td>Personal and responsive websites</td>
+                <td>EUR 100</td>
+              </tr>
+              <tr>
+                <td>Digital Design</td>
+                <td>Digital illustrations and animations</td>
+                <td>EUR 60</td>
+              </tr>
+              <tr>
+                <td>Task Automation</td>
+                <td>Automated solutions using Python</td>
+                <td>EUR 80</td>
+              </tr>
+            </tbody>
+          </table>
           </div>
-          <div class="row mt-4">
+          <div class="row mt-4 service-lists">
             <div class="col-md-6">
               <h3>Technologies &amp; Tools</h3>
-              <ul>
+              <ul class="tools-list">
                 <li>HTML &amp; CSS</li>
                 <li>JavaScript</li>
                 <li>Python</li>
@@ -606,11 +570,11 @@
 
             <div class="col-md-6">
               <h3>Web Development Process</h3>
-              <ol>
+              <ol class="process-list">
                 <li>Planning the website</li>
                 <li>
                   Development
-                  <ul>
+                  <ul class="nested-list">
                     <li>Creating the layout</li>
                     <li>Adding functionality</li>
                   </ul>
@@ -620,7 +584,7 @@
             </div>
           </div>
 
-          <div class="mt-5">
+          <div class="mt-5 media-block">
             <h3>Media</h3>
             <div class="row gy-4 mt-2">
               <div class="col-md-6">
@@ -629,13 +593,7 @@
                   <source src="assets/media/typing.mp4" type="video/mp4" />
                   Your browser does not support HTML video.
                 </video>
-                <p>
-                  Source:
-                  <a
-                    href="https://www.pexels.com/video/person-is-typing-using-computer-keyboard-7534244/"
-                    >Pexels - Mikhail Nilov</a
-                  >
-                </p>
+                <p>Source: <a href="https://www.pexels.com/video/person-is-typing-using-computer-keyboard-7534244/">Pexels - Mikhail Nilov</a></p>
               </div>
               <div class="col-md-6">
                 <h4>YouTube Video</h4>
@@ -643,42 +601,19 @@
                   <iframe
                     src="https://www.youtube.com/embed/BoUVIhtqjAw"
                     title="YouTube video for Laboratory Work 8"
-                    allow="
-                      accelerometer;
-                      autoplay;
-                      clipboard-write;
-                      encrypted-media;
-                      gyroscope;
-                      picture-in-picture;
-                      web-share;
-                    "
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen
                   ></iframe>
                 </div>
-                <p>
-                  <a href="https://www.youtube.com/watch?v=BoUVIhtqjAw"
-                    >Watch on YouTube</a
-                  >
-                </p>
+                <p><a href="https://www.youtube.com/watch?v=BoUVIhtqjAw">Watch on YouTube</a></p>
               </div>
               <div class="col-12">
                 <h4>Quartz Clock Ticking</h4>
-                <audio
-                  controls
-                  preload="metadata"
-                  class="w-100"
-                  style="max-width: 420px"
-                >
+                <audio controls preload="metadata" class="w-100" style="max-width: 420px;">
                   <source src="assets/media/clock.mp3" type="audio/mpeg" />
                   Your browser does not support HTML audio.
                 </audio>
-                <p>
-                  Source:
-                  <a
-                    href="https://pixabay.com/sound-effects/quartz-clock-ticking-one-minute-253102/"
-                    >Pixabay - spinopel</a
-                  >
-                </p>
+                <p>Source: <a href="https://pixabay.com/sound-effects/quartz-clock-ticking-one-minute-253102/">Pixabay - spinopel</a></p>
               </div>
             </div>
           </div>
@@ -810,7 +745,9 @@
     <footer id="footer" class="footer position-relative light-background">
       <div class="container">
         <h3 class="sitename">Nisa Hozer</h3>
-        <p>Exploring technology, creativity and new possibilities.</p>
+        <p>
+          Exploring technology, creativity and new possibilities.
+        </p>
         <div class="container">
           <div class="copyright">
             <span>Copyright</span>
