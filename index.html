@@ -758,67 +758,63 @@
             </div>
 
             <div class="col-lg-8">
-              <p>This academic demonstration form does not send messages.</p>
-              <form
-                action="#contact"
-                method="post"
-                class="php-email-form"
-                onsubmit="return false;"
-                data-aos="fade-up"
-                data-aos-delay="200"
-              >
-                <div class="row gy-4">
+              <p>Use fictional information for this academic demonstration. Nothing is sent or saved to a server.</p>
+              <form id="feedback-form" class="php-email-form" autocomplete="off" novalidate>
+                <div class="row gy-3">
                   <div class="col-md-6">
-                    <input
-                      type="text"
-                      name="name"
-                      class="form-control"
-                      placeholder="Your Name"
-                      required=""
-                    />
+                    <label for="firstName">First name</label>
+                    <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Marilyn" aria-describedby="firstName-error" required />
+                    <small id="firstName-error" class="field-error" aria-live="polite"></small>
                   </div>
-
                   <div class="col-md-6">
-                    <input
-                      type="email"
-                      class="form-control"
-                      name="email"
-                      placeholder="Your Email"
-                      required=""
-                    />
+                    <label for="lastName">Last name</label>
+                    <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Monroe" aria-describedby="lastName-error" required />
+                    <small id="lastName-error" class="field-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-md-12">
-                    <input
-                      type="text"
-                      class="form-control"
-                      name="subject"
-                      placeholder="Subject"
-                      required=""
-                    />
+                  <div class="col-md-6">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="marilyn.monroe@example.com" aria-describedby="email-error" required />
+                    <small id="email-error" class="field-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-md-12">
-                    <textarea
-                      class="form-control"
-                      name="message"
-                      rows="6"
-                      placeholder="Message"
-                      required=""
-                    ></textarea>
+                  <div class="col-md-6">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+370 600 00000" aria-describedby="phone-error" required inputmode="numeric" maxlength="14" />
+                    <small id="phone-error" class="field-error" aria-live="polite"></small>
                   </div>
-
-                  <div class="col-md-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">
-                      This demonstration does not send messages.
-                    </div>
-
-                    <button type="submit" disabled>Send Message</button>
+                  <div class="col-12">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" class="form-control" placeholder="Example Street 10" aria-describedby="address-error" required />
+                    <small id="address-error" class="field-error" aria-live="polite"></small>
+                  </div>
+                  <div class="col-12">
+                    <h3>Website Feedback (1–10)</h3>
+                  </div>
+                  <div class="col-12">
+                    <label for="design">How would you rate the website design?</label>
+                    <input type="text" id="design" name="design" class="form-control" placeholder="8" aria-describedby="design-error" required inputmode="numeric" />
+                    <small id="design-error" class="field-error" aria-live="polite"></small>
+                  </div>
+                  <div class="col-12">
+                    <label for="navigation">How easy is the website to navigate?</label>
+                    <input type="text" id="navigation" name="navigation" class="form-control" placeholder="9" aria-describedby="navigation-error" required inputmode="numeric" />
+                    <small id="navigation-error" class="field-error" aria-live="polite"></small>
+                  </div>
+                  <div class="col-12">
+                    <label for="experience">How would you rate the overall experience?</label>
+                    <input type="text" id="experience" name="experience" class="form-control" placeholder="10" aria-describedby="experience-error" required inputmode="numeric" />
+                    <small id="experience-error" class="field-error" aria-live="polite"></small>
+                  </div>
+                  <div class="col-12 text-center">
+                    <button type="submit" id="submit-feedback" disabled>Submit</button>
+                    <button type="button" id="clear-feedback">Clear</button>
                   </div>
                 </div>
               </form>
+              <div id="feedback-result" aria-live="polite" hidden>
+                <h3>Submitted Information</h3>
+                <div id="feedback-values"></div>
+                <p id="feedback-average"></p>
+              </div>
             </div>
             <!-- End Contact Form -->
           </div>
@@ -875,5 +871,6 @@
 
     <!-- Main JS File -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/custom.js"></script>
   </body>
 </html>
