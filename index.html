@@ -69,6 +69,11 @@
             >
           </li>
           <li>
+            <a href="#skill-progress"
+              ><i class="bi bi-bar-chart navicon"></i><span>Skill Progress</span></a
+            >
+          </li>
+          <li>
             <a href="#resume"
               ><i class="bi bi-file-earmark-text navicon"></i
               ><span>Resume</span></a
@@ -123,6 +128,11 @@
           <h2>About</h2>
         </div>
         <!-- End Section Title -->
+
+        <div class="about-shapes" aria-hidden="true">
+          <span class="floating-circle"></span>
+          <span class="rotating-triangle"></span>
+        </div>
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <div class="row gy-4 justify-content-center">
@@ -315,6 +325,81 @@
         </div>
       </section>
       <!-- /Skills Section -->
+
+      <!-- Skill Progress Section -->
+      <section id="skill-progress" class="section">
+        <div class="container section-title">
+          <h2>Skill Progress</h2>
+          <p>Track my learning journey and technical skills.</p>
+        </div>
+
+        <div class="container">
+          <div class="xp-summary">
+            <div><h4>Total XP</h4><p id="total-xp">120 XP</p></div>
+            <div><h4>Level</h4><p id="current-level">Level 2</p></div>
+            <div><h4>Rank</h4><p id="current-rank">Trainee</p></div>
+          </div>
+
+          <div class="xp-panel">
+            <h4>Progress to Level 3</h4>
+            <p id="xp-progress-text">120 / 150 XP (70% of Level 2)</p>
+            <div class="xp-track" role="progressbar" aria-label="Progress through Level 2" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+              <div id="xp-fill" class="xp-fill"></div>
+            </div>
+          </div>
+
+          <h3>Skill Statistics</h3>
+          <div class="xp-summary">
+            <div><h4>Total Skills</h4><p id="total-skills">6</p></div>
+            <div><h4>Completed Skills</h4><p id="completed-skills">2</p></div>
+            <div><h4>Completion Rate</h4><p id="completion-rate">33%</p></div>
+          </div>
+
+          <h3>Skill Kanban Board</h3>
+          <div class="skill-board">
+            <div class="skill-column planned" data-status="planned">
+              <h4>Planned</h4>
+              <div class="skill-card" data-xp="80">
+                <h5>Artificial Intelligence</h5>
+                <p class="skill-status">Planned</p>
+                <p class="skill-xp">80 XP</p>
+              </div>
+              <div class="skill-card" data-xp="60">
+                <h5>Embedded Systems</h5>
+                <p class="skill-status">Planned</p>
+                <p class="skill-xp">60 XP</p>
+              </div>
+            </div>
+            <div class="skill-column in-progress" data-status="in-progress">
+              <h4>In Progress</h4>
+              <div class="skill-card" data-xp="50">
+                <h5>JavaScript</h5>
+                <p class="skill-status">In Progress</p>
+                <p class="skill-xp">50 XP</p>
+              </div>
+              <div class="skill-card" data-xp="50">
+                <h5>Python</h5>
+                <p class="skill-status">In Progress</p>
+                <p class="skill-xp">50 XP</p>
+              </div>
+            </div>
+            <div class="skill-column completed" data-status="completed">
+              <h4>Completed</h4>
+              <div class="skill-card" data-xp="60">
+                <h5>HTML &amp; CSS</h5>
+                <p class="skill-status">Completed</p>
+                <p class="skill-xp">60 XP</p>
+              </div>
+              <div class="skill-card" data-xp="60">
+                <h5>MATLAB</h5>
+                <p class="skill-status">Completed</p>
+                <p class="skill-xp">60 XP</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Skill Progress Section -->
 
       <!-- Resume Section -->
       <section id="resume" class="resume section">
