@@ -348,3 +348,141 @@ main button:disabled, .contact .php-email-form button[type=submit]:disabled {
   #services .table th, #services .table td { padding: 12px 8px; font-size: 0.9rem; }
   #services .service-lists > div + div { margin-top: 20px; }
 }
+
+
+/* Laboratory Work 10 - Skill Progress */
+#skill-progress {
+  background: #f7f2fc;
+}
+
+.xp-summary, .skill-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.xp-summary > div, .xp-panel {
+  background: white;
+  border: 1px solid #dfd1ec;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.xp-summary h4 {
+  font-size: 1rem;
+}
+
+.xp-summary p {
+  color: #4b2d70;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.xp-panel {
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.xp-track {
+  height: 18px;
+  background: #e3d8ef;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  width: 70%;
+  height: 100%;
+  background: #674491;
+  border-radius: 10px;
+}
+
+.skill-column {
+  background: #eee6f8;
+  padding: 16px;
+  border: 1px solid #dfd1ec;
+  border-radius: 12px;
+}
+
+.skill-column.in-progress { background: #e6daf4; }
+.skill-column.completed { background: #e8eee5; }
+
+.skill-card {
+  background: white;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #9876bc;
+  overflow-wrap: anywhere;
+}
+
+.completed .skill-card { border-left-color: #537b62; }
+.skill-card h5 { margin-bottom: 6px; }
+.skill-card p { margin: 0; }
+.skill-status { font-size: 0.9rem; }
+.skill-xp { font-weight: bold; color: #4b2d70; }
+
+@media (max-width: 767px) {
+  .xp-summary, .skill-board {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Laboratory Work 10 - Animated Services background */
+#services {
+  background: linear-gradient(120deg, #fffaf1, #e6d5f6, #f7f2fc, #fffaf1);
+  background-size: 300% 300%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Two animated CSS shapes in About */
+.about-shapes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  height: 84px;
+  margin: -20px 0 16px;
+  overflow: hidden;
+}
+
+.floating-circle {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #9876bc;
+  border-radius: 50%;
+  animation: floatShape 3s ease-in-out infinite;
+}
+
+.rotating-triangle {
+  width: 0;
+  height: 0;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 38px solid #9876bc;
+  animation: rotateShape 7s linear infinite;
+}
+
+@keyframes floatShape {
+  0%, 100% { transform: translateY(-10px); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes rotateShape {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services, .floating-circle, .rotating-triangle {
+    animation: none;
+  }
+}
