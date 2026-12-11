@@ -1,0 +1,350 @@
+/* Laboratory Work 9 - Lavender & Cream
+   Custom styles loaded after the original main.css. */
+
+/* 1. Theme and typography */
+:root {
+  --default-font: "Trebuchet MS", Verdana, sans-serif;
+  --heading-font: Georgia, "Times New Roman", serif;
+  --nav-font: "Trebuchet MS", Verdana, sans-serif;
+  --background-color: #fffaf1;
+  --default-color: #392f45;
+  --heading-color: #38264e;
+  --accent-color: #674491;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+  --nav-color: #49345f;
+  --nav-hover-color: #674491;
+  --nav-mobile-background-color: #fffaf1;
+  --lavender: #eee6f8;
+  --lavender-soft: #f7f2fc;
+  --line: #dfd1ec;
+  --deep-purple: #4b2d70;
+  --card-shadow: 0 5px 18px rgba(66, 42, 91, 0.08);
+}
+
+body {
+  font-family: var(--default-font);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.light-background {
+  --background-color: #eee6f8;
+  --surface-color: #fffaf1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.55rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.05rem; }
+h6 { font-size: 0.95rem; }
+
+p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #493d56;
+  margin: 0 0 1rem;
+}
+
+.section-title { padding-bottom: 38px; }
+.section-title h2 {
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  padding-bottom: 16px;
+  margin-bottom: 15px;
+}
+.section-title h2::before { width: 118px; background: #d3bfe8; }
+.section-title h2::after { width: 44px; height: 4px; border-radius: 4px; }
+.section-title p { max-width: 760px; margin: 0 auto; }
+
+.hero::before {
+  background: linear-gradient(90deg, rgba(255,250,241,0.96), rgba(247,242,252,0.86) 58%, rgba(238,230,248,0.68));
+}
+.hero h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.hero p { font-size: clamp(1.05rem, 2.2vw, 1.55rem); margin-top: 12px; }
+.hero p .typed { color: var(--deep-purple); border-bottom: 3px solid #9777ba; }
+.hero p .typed-cursor { border: 0; }
+.hero .col-lg-9 { overflow-wrap: anywhere; }
+
+/* 2. Buttons and links */
+a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+a:hover { color: var(--deep-purple); text-decoration: underline; }
+a:focus-visible, main button:focus-visible {
+  outline: 3px solid #8a64b2;
+  outline-offset: 3px;
+}
+main button, main .btn, .contact .php-email-form button[type=submit], .scroll-top {
+  background: var(--accent-color);
+  color: #ffffff;
+  border: 1px solid var(--accent-color);
+  border-radius: 10px;
+  font-family: var(--default-font);
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+main button, main .btn, .contact .php-email-form button[type=submit] {
+  padding: 10px 24px;
+}
+main button:not(:disabled):hover, main .btn:not(.disabled):hover,
+.contact .php-email-form button[type=submit]:not(:disabled):hover,
+.scroll-top:hover {
+  color: #fff;
+  background: var(--deep-purple);
+  border-color: var(--deep-purple);
+  box-shadow: 0 4px 12px rgba(75,45,112,0.22);
+  text-decoration: none;
+}
+main button:not(:disabled):active, main .btn:not(.disabled):active,
+.contact .php-email-form button[type=submit]:not(:disabled):active,
+.scroll-top:active {
+  background: #35204f;
+  color: #fff;
+  border-color: #35204f;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.25);
+}
+main button:disabled, .contact .php-email-form button[type=submit]:disabled {
+  background: #e5dced;
+  color: #574568;
+  border-color: #cab8da;
+  cursor: not-allowed;
+  opacity: 1;
+}
+.scroll-top { text-decoration: none; }
+
+/* 3. Section spacing and content blocks */
+#about, #resume, #portfolio { padding: 80px 0 70px; }
+#about, #portfolio { background: var(--lavender-soft); }
+#resume { background: var(--background-color); }
+
+#about .container:not(.section-title) > .row {
+  margin: 6px 0 0;
+  padding: 28px 16px;
+  background: var(--surface-color);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+#about img { border-radius: 14px; border: 1px solid var(--line); height: auto; }
+#about .content { padding: 4px 18px; }
+#about .content h2 { font-size: 1.65rem; margin-bottom: 12px; }
+#about .content ul { margin: 4px 0 12px; }
+#about .content ul li { margin-bottom: 12px; align-items: baseline; flex-wrap: wrap; gap: 3px; }
+#about .content ul strong { margin-right: 3px; }
+#about .content ul i { margin-right: 2px; }
+
+#resume .resume-title { margin: 14px 0 18px; font-size: 1.65rem; }
+#resume .resume-item, #resume .resume-item:last-child {
+  margin: 0 0 18px;
+  padding: 20px 20px 16px !important;
+  border: 1px solid var(--line);
+  border-left: 4px solid #9876bd;
+  border-radius: 12px;
+  background: var(--surface-color);
+  box-shadow: var(--card-shadow);
+}
+#resume .resume-item::before { display: none; }
+#resume .resume-item h4 {
+  color: var(--heading-color);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  text-transform: none;
+  margin-bottom: 10px;
+}
+#resume .resume-item h5 {
+  background: var(--lavender);
+  color: var(--deep-purple);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font: 700 0.9rem var(--default-font);
+}
+#resume .resume-item ul { margin-bottom: 0; }
+#resume .resume-item li { padding-bottom: 5px; }
+
+#portfolio .portfolio-filters { margin: 0 auto 28px; }
+#portfolio .portfolio-filters li {
+  border: 1px solid #cfbce4;
+  border-radius: 9px;
+  padding: 10px 16px;
+  margin: 0 3px 8px;
+  background: #fff;
+  color: var(--deep-purple);
+  font-family: var(--default-font);
+  font-weight: 700;
+}
+#portfolio .portfolio-filters li:hover,
+#portfolio .portfolio-filters li.filter-active {
+  background: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+#portfolio .portfolio-filters li:active { background: #35204f; color: #fff; }
+#portfolio .isotope-container { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+#portfolio .portfolio-item { padding-bottom: 8px; overflow: visible; }
+#portfolio .portfolio-item > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+}
+#portfolio .portfolio-item .portfolio-info {
+  background: #fff;
+  padding: 18px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  box-shadow: var(--card-shadow);
+}
+#portfolio .portfolio-item .portfolio-info h4 {
+  font-size: 1.2rem;
+  padding-right: 30px;
+  line-height: 1.35;
+}
+#portfolio .portfolio-item .portfolio-info p {
+  color: #493d56;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding-right: 0;
+}
+#portfolio .portfolio-item .portfolio-info .preview-link {
+  top: 20px;
+  right: 12px;
+  color: var(--accent-color);
+  font-size: 20px;
+  text-decoration: none;
+}
+#portfolio .portfolio-item .portfolio-info .preview-link:hover { color: var(--deep-purple); }
+
+/* 4. Additional components: navigation and progress bars */
+/* Navigation: background, border, corner radius, spacing and shadow. */
+.navmenu a, .navmenu a:focus {
+  background: #eee4f7;
+  border: 1px solid #d6c3e9;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 9px rgba(66,42,91,0.10);
+  text-decoration: none;
+}
+.navmenu a:hover, .navmenu .active, .navmenu .active:focus, .navmenu li:hover > a {
+  background: var(--nav-hover-color);
+  border-color: var(--nav-hover-color);
+  color: #fff;
+  text-decoration: none;
+}
+.header .header-toggle { border-radius: 10px; }
+
+/* Progress bars: thicker track, border, rounded corners and gradient fill. */
+.skills .progress { height: 74px; }
+.skills .progress .skill { font-family: var(--default-font); margin-bottom: 8px; text-transform: none; }
+.skills .progress-bar-wrap {
+  background: #e8def1;
+  border: 1px solid #d6c3e9;
+  height: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.skills .progress-bar {
+  background: linear-gradient(90deg, #674491, #9b78c0);
+  height: 100%;
+  border-radius: 12px;
+  box-shadow: inset 0 -2px 4px rgba(53,32,79,0.12);
+}
+
+/* 5. Complementary: Lab 8 lists and table */
+#services { background: var(--lavender-soft); }
+#services .service-lists { margin-top: 28px !important; }
+#services .service-lists > div > h3 { margin-bottom: 14px; }
+#services .tools-list, #services .process-list, #services .nested-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+#services .tools-list > li, #services .process-list > li {
+  position: relative;
+  padding: 9px 10px 9px 40px;
+  margin: 0 0 8px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+#services .tools-list > li::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 10px;
+  height: 10px;
+  background: #7954a6;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+#services .process-list { counter-reset: stage; }
+#services .process-list > li { counter-increment: stage; }
+#services .process-list > li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+#services .nested-list {
+  background: #f3ebfa;
+  margin: 8px 0 2px;
+  padding: 8px 10px;
+  border-left: 3px solid #a68bc6;
+  border-radius: 5px;
+}
+#services .nested-list li { position: relative; padding-left: 20px; margin: 4px 0; font-size: 0.93rem; }
+#services .nested-list li::before { content: "\2013"; position: absolute; left: 3px; color: var(--deep-purple); font-weight: 700; }
+
+#services .table-responsive { border: 1px solid #d4c2e5; border-radius: 12px; background: #fff; box-shadow: var(--card-shadow); }
+#services .table { margin: 0; --bs-table-color: #392f45; --bs-table-border-color: #e0d3ec; }
+#services .table th, #services .table td { text-align: center; vertical-align: middle; padding: 15px 12px; }
+#services .table thead th { background: #674491; color: #fff; font-weight: 700; border-color: #8062a3; }
+#services .table tbody tr:nth-child(odd) > td { background: #fffaf1; }
+#services .table tbody tr:nth-child(even) > td { background: #eee6f8; }
+#services .table tbody tr:hover > td { background: #e3d3f3; }
+
+/* Keep Lab 8 media and contact neatly arranged. */
+#services video, #services .ratio { border-radius: 12px; overflow: hidden; background: #211a2c; }
+#services video { display: block; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+#services audio { max-width: 100%; }
+#services .media-block p { margin-top: 8px; font-size: 0.9rem; }
+#contact .php-email-form .form-control { background: #fff; border: 1px solid #c9b8d9; border-radius: 8px; color: var(--default-color); }
+#contact .php-email-form .form-control:focus { border-color: var(--accent-color); box-shadow: 0 0 0 3px #eee6f8; }
+#contact .info-item i { background: var(--lavender); }
+#footer { border-top: 1px solid var(--line); }
+
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .header ~ main .hero { width: 100%; margin-left: 0; }
+}
+@media (max-width: 767px) {
+  #about, #resume, #portfolio { padding: 52px 0 46px; }
+  #about .container:not(.section-title) > .row { padding: 18px 6px; }
+  #about .content { padding: 12px; }
+  #resume .resume-item, #resume .resume-item:last-child { padding: 16px !important; }
+  #services .table th, #services .table td { padding: 12px 8px; font-size: 0.9rem; }
+  #services .service-lists > div + div { margin-top: 20px; }
+}
